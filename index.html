@@ -1964,7 +1964,7 @@
         <div class="footer-links__col footer-links__col--right">
           <div class="footer-links__box">
             <button type="button" class="footer-link" id="featureOpen" aria-haspopup="dialog" aria-controls="featureModal">当サービスの機能紹介</button>
-            <span class="footer-date">最終更新日: 2026-12-03</span>
+            <span class="footer-date">最終更新日: 2026-12-02</span>
           </div>
         </div>
         <div class="footer-links__x">
@@ -2749,10 +2749,7 @@ function computeAggregates(rows) {
 function formatRuntime(totalMin) {
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;
-  // 〇時間〇分のみを表示する（以前の「(〇分)」表記は廃止）。
-  // 1時間未満のときは「0時間45分」ではなく「45分」と自然な表記にする。
-  if (h === 0) return `${m}分`;
-  return `${h}時間${String(m).padStart(2, '0')}分`;
+  return `${h}時間${String(m).padStart(2, '0')}分(${totalMin}分)`;
 }
 function aggregateText(rows) {
   const a = computeAggregates(rows);
