@@ -1441,6 +1441,14 @@
     .ad-slide { display: none; }
     .ad-slide.is-active { display: block; }
     .ad-slide a { display: block; }
+    /* ===== v85: バナー広告の高さを統一 =====
+       スロット5（コレイズ）の画像だけ原寸が320×51（他は320×50 / 640×100）のため、
+       height:auto では表示高さが約1pxだけ大きくなり、切替時にバナーがわずかに膨らむ。
+       枠の比率をA8.net標準のバナー比率（PC 468:60 / スマホ 320:50）に固定し、
+       画像は object-fit:contain で枠内に収めることで、比率の違う画像でも高さが完全に一致する。
+       1×1計測ピクセルは width/height 属性（1px）が優先されるため影響なし。 */
+    .ad-banner .ad-slide .ad-sp img:not([width="1"]) { aspect-ratio: 320 / 50; object-fit: contain; }
+    .ad-banner .ad-slide .ad-pc img:not([width="1"]) { aspect-ratio: 468 / 60; object-fit: contain; }
     .ad-dots { display: flex; justify-content: center; align-items: center; gap: 8px; }
     /* ===== v59: 景品表示法（ステマ規制）対応 【PR】表記 =====
        広告枠の右下に重ねて表示。pointer-events:none で広告クリックを妨げず、
@@ -1646,6 +1654,22 @@
       #resultInfo .agg.note { font-size: 10.5px; line-height: 1.45; margin-top: 3px; }
     }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "アニメセレクト",
+  "url": "https://anime-select.com/",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "All",
+  "description": "『アニメセレクト』は500作品以上のアニメから、作品名やキーワード、放送年・話数・制作会社・監督・「1クール完結」などの独自タグといった複数条件を組み合わせて『次に見たいアニメ』を快適に探せる検索サイトです。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+</script>
 </head>
 <body>
   <div class="wrap">
@@ -4623,6 +4647,7 @@ else initComboWidgets();
   window.__condStore = { read: readStore, save: saveToSlot, rename: renameSlot, clear: clearSlot, summarize: summarize, label: slotLabel, restore: restoreCondition };
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
